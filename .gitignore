@@ -1,0 +1,24 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+
+# Data (cache raw downloads locally but don't commit)
+data/raw/
+data/processed/
+results/
+
+# Jupyter
+.ipynb_checkpoints/
+notebooks/.ipynb_checkpoints/
+
+# Env
+.env
+*.env
+
+# OS
+.DS_Store
