@@ -11,13 +11,11 @@ Design
 
 from __future__ import annotations
 
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from typing import Callable
 
-import numpy as np
 import pandas as pd
 from sklearn.linear_model import Ridge
-from sklearn.model_selection import TimeSeriesSplit
 
 
 @dataclass
@@ -113,19 +111,14 @@ def walk_forward_backtest(
 
     n = len(X)
     if n < config.min_train_periods:
-        raise ValueError(
-            f"Need at least {config.min_train_periods} periods, got {n}."
-        )
+        raise ValueError(f"Need at least {config.min_train_periods} periods, got {n}.")
 
     all_predictions: list[pd.DataFrame] = []
     all_positions: list[pd.DataFrame] = []
 
     # Identify retraining dates
-    refit_dates = list(
-        range(config.min_train_periods, n, config.retrain_every)
-    ) + [n]
+    refit_dates = list(range(config.min_train_periods, n, config.retrain_every)) + [n]
 
-    prev_end = 0
     model = model_factory()
 
     for seg_start, seg_end in zip(refit_dates[:-1], refit_dates[1:]):
@@ -154,8 +147,6 @@ def walk_forward_backtest(
     gross_pnl = (positions * returns_oos).sum(axis=1)
     turnover = compute_turnover(positions)
 
-    result = pd.DataFrame(
-        {"pnl": pnl, "gross_pnl": gross_pnl, "turnover": turnover}
-    )
+    result = pd.DataFrame({"pnl": pnl, "gross_pnl": gross_pnl, "turnover": turnover})
     result.index.name = "date"
     return result, positions, predictions

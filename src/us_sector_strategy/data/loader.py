@@ -7,8 +7,8 @@ from pathlib import Path
 import pandas as pd
 
 from us_sector_strategy.data.fetcher import (
-    fetch_us_sectors,
     fetch_jp_sectors,
+    fetch_us_sectors,
 )
 
 RAW_DIR = Path(__file__).parents[4] / "data" / "raw"

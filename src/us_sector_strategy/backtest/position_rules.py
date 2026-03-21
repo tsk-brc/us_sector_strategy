@@ -17,10 +17,10 @@ import pandas as pd
 
 from us_sector_strategy.backtest.engine import rank_signal_positions
 
-
 # ──────────────────────────────────────────────────────────────────────────────
 # 1. hold_days
 # ──────────────────────────────────────────────────────────────────────────────
+
 
 def hold_days_positions(
     predictions: pd.DataFrame,
@@ -61,6 +61,7 @@ def hold_days_positions(
 # 2. buffer zone
 # ──────────────────────────────────────────────────────────────────────────────
 
+
 def buffer_zone_positions(
     predictions: pd.DataFrame,
     entry_k: int = 2,
@@ -89,7 +90,6 @@ def buffer_zone_positions(
     entry_k     : rank threshold to initiate a new position
     buffer_k    : rank threshold to maintain an existing position
     """
-    n_sectors = predictions.shape[1]
     result = pd.DataFrame(0.0, index=predictions.index, columns=predictions.columns)
 
     # Binary flags: True if we currently hold the sector long / short
@@ -98,8 +98,8 @@ def buffer_zone_positions(
 
     for i, date in enumerate(predictions.index):
         scores = predictions.iloc[i]
-        rank_long  = scores.rank(ascending=False, method="first")   # 1 = best
-        rank_short = scores.rank(ascending=True,  method="first")   # 1 = worst
+        rank_long = scores.rank(ascending=False, method="first")  # 1 = best
+        rank_short = scores.rank(ascending=True, method="first")  # 1 = worst
 
         # --- exit decisions (before entry, so we can enter freed slots) ---
         long_flags[long_flags & (rank_long > buffer_k)] = False
@@ -111,12 +111,12 @@ def buffer_zone_positions(
         short_flags[flat & (rank_short <= entry_k)] = True
 
         # --- compute weights (equal within each leg, gross ≤ 1) ---
-        n_long  = long_flags.sum()
+        n_long = long_flags.sum()
         n_short = short_flags.sum()
 
         pos = pd.Series(0.0, index=predictions.columns)
         if n_long > 0:
-            pos[long_flags]  =  1.0 / n_long
+            pos[long_flags] = 1.0 / n_long
         if n_short > 0:
             pos[short_flags] = -1.0 / n_short
 
@@ -128,6 +128,7 @@ def buffer_zone_positions(
 # ──────────────────────────────────────────────────────────────────────────────
 # 3. direction filter
 # ──────────────────────────────────────────────────────────────────────────────
+
 
 def apply_direction_filter(
     positions: pd.DataFrame,
