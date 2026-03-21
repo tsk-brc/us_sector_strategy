@@ -20,5 +20,10 @@ notebooks/.ipynb_checkpoints/
 .env
 *.env
 
+# Testing
+.pytest_cache/
+.venv-ci-test/
+
+
 # OS
 .DS_Store

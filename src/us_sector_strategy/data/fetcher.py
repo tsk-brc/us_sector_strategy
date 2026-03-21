@@ -2,8 +2,8 @@
 
 from __future__ import annotations
 
-import yfinance as yf
 import pandas as pd
+import yfinance as yf
 
 # ---------------------------------------------------------------------------
 # Universe definitions
@@ -62,7 +62,7 @@ def fetch_daily(
         end=end,
         auto_adjust=auto_adjust,
         group_by="column",
-        threads=False,   # threads=True causes SQLite lock errors on Python 3.8
+        threads=False,  # threads=True causes SQLite lock errors on Python 3.8
         progress=False,
     )
     # yfinance returns (field, ticker) MultiIndex columns

@@ -2,13 +2,12 @@
 
 import numpy as np
 import pandas as pd
-import pytest
 
 from us_sector_strategy.evaluation.metrics import (
-    sharpe_ratio,
-    max_drawdown,
     hit_rate,
     information_coefficient,
+    max_drawdown,
+    sharpe_ratio,
     strategy_report,
 )
 
