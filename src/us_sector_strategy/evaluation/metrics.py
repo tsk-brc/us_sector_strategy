@@ -6,10 +6,10 @@ import numpy as np
 import pandas as pd
 from scipy import stats
 
-
 # ---------------------------------------------------------------------------
 # P&L / portfolio metrics
 # ---------------------------------------------------------------------------
+
 
 def sharpe_ratio(pnl: pd.Series, periods_per_year: int = 252) -> float:
     """Annualized Sharpe ratio (assumes zero risk-free rate)."""
@@ -49,6 +49,7 @@ def annualized_return(pnl: pd.Series, periods_per_year: int = 252) -> float:
 # ---------------------------------------------------------------------------
 # Signal quality metrics
 # ---------------------------------------------------------------------------
+
 
 def information_coefficient(
     predictions: pd.DataFrame,
@@ -104,6 +105,7 @@ def ic_summary(ic_series: pd.Series) -> dict[str, float]:
 # ---------------------------------------------------------------------------
 # Full report
 # ---------------------------------------------------------------------------
+
 
 def strategy_report(
     pnl: pd.Series,
