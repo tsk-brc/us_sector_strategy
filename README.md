@@ -1,5 +1,8 @@
 # US Sector Strategy — 研究記録
 
+[![CI](https://github.com/tsk-brc/us_sector_strategy/actions/workflows/ci.yml/badge.svg)](https://github.com/tsk-brc/us_sector_strategy/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+
 **NYSE→TSE タイムゾーン・ラグを利用した日本業種 ETF 予測戦略の検証**
 
 ---
@@ -245,6 +248,13 @@ python scripts/t3_practical.py  # T3 戦略詳細評価（最終成果物）
 
 ---
 
-## ライセンス・注意事項
+## 注意事項
 
-本リポジトリは研究・教育目的のバックテスト記録です。過去のパフォーマンスは将来の結果を保証しません。実運用への適用は自己責任で行ってください。
+- 本リポジトリは研究・教育目的のバックテスト記録です
+- 投資助言や売買推奨ではありません
+- 過去のパフォーマンスは将来の結果を保証しません
+- 実運用への適用は自己責任で行ってください
+
+## ライセンス
+
+MIT License — 詳細は [LICENSE](LICENSE) を参照してください。
